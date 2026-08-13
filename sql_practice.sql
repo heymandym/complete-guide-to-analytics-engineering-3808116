@@ -57,15 +57,15 @@ PRAGMA table_info(red_30_tech_us_sales_cleaned);
 select cast(OrderDate as date)
 from red_30_tech_us_sales_cleaned
 
-select EmpID
-  ,max(julianday(OrderDate))-min(julianday(OrderDate)) as DaysBetweenFirstAndLastOrder
-  from red_30_tech_us_sales_cleaned
-  where Empid =900015476
 
   select OrderDate
     ,strftime('%Y-%m-01', OrderDate) as firstofmonth
   from red_30_tech_us_sales_cleaned
-  
+
+  select EmpID
+  ,max(julianday(OrderDate))-min(julianday(OrderDate)) as DaysBetweenFirstAndLastOrder
+  from red_30_tech_us_sales_cleaned
+  where Empid =900015476
 
   select strftime('%Y-%m-01', OrderDate) as firstofmonth
    ,  sum(OrderTotal) as OrderTotalSum
